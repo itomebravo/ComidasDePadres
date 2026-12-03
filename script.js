@@ -60,6 +60,13 @@
     img.setAttribute("data-fallback", p.emoji || "🙂");
     img.src = p.imagen;
     art.querySelector("h3").textContent = p.nombres;
+    if (p.nuevo) {
+      art.classList.add("nueva");
+      var badge = document.createElement("span");
+      badge.className = "badge-nuevo";
+      badge.textContent = "NUEVO FICHAJE";
+      art.querySelector("h3").appendChild(badge);
+    }
     art.querySelector(".alias").textContent = p.alias;
     art.querySelector(".esp").textContent = p.especialidad;
     art.querySelector(".fra").textContent = p.frase;
@@ -156,7 +163,7 @@
 
     var bt = $("breakingText");
     if (f === "antes") {
-      bt.textContent = "Ocho padres planean escapar de sus hijos durante una tarde entera";
+      bt.textContent = "Diez padres planean escapar de sus hijos durante una tarde entera";
       setSemaforo("ambar", "EN ESPERA", "Los menores siguen en sus domicilios habituales. Entrega a los abuelos prevista para el día de autos.", "#ffb000");
     } else if (f === "previo") {
       bt.textContent = "Los primeros fugados ya han sido vistos con una caña en la mano";

@@ -80,11 +80,27 @@ window.QUEDADA = {
       frase: "«¿Diga? ¿Naza? ¿Ha pasado algo?»",
       alerta: "Nacho tiene el tequila PROHIBIDO y el teléfono en cuarentena. Si alguien le ofrece cualquiera de los dos, será considerado cómplice.",
       riesgoFuga: 45
+    },
+    {
+      nombres: "Santi & Carlota",
+      alias: "Los Fichajes de Invierno",
+      nuevo: true,
+      imagen: "img/santi-carlota.png",
+      emoji: "🚒",
+      especialidad: "Santi: bombero, el único de la mesa capacitado para apagar la sobremesa (se niega en redondo). Entre plato y plato, farmea en su juego del móvil. Carlota: hablar. Mucho. Y saber el precio exacto de cualquier bolso a 20 metros.",
+      frase: "«Oye nene…» / «Oye nena…»",
+      alerta: "Santi entra en modo Jägermeister al salir. El bolso de Carlota vale más que la cuenta: no lo dejéis en el suelo.",
+      riesgoFuga: 30
     }
   ],
 
   // Titulares del rótulo inferior (ticker)
   titulares: [
+    "Última hora: Santi y Carlota se incorporan a la Comida de Padres. Periodo de prueba: una sobremesa completa",
+    "Santi pide un Jägermeister antes de quitarse el abrigo. Los bomberos de guardia, en alerta",
+    "Santi abandona brevemente la conversación para farmear: «Es que si no, me atacan»",
+    "Carlota inicia una frase con «Oye nena…» a las 14:31. A las 17:00 sigue en ella",
+    "Alarma en La Voladora: el bolso de Carlota tiene más valor que el local",
     "Pitu niega cualquier relación con la llamada mientras el resto de la mesa silba mirando al techo",
     "Nacho acudirá a la comida con el móvil en modo avión «por si acaso»",
     "El Constitucional avala la doctrina Euge: en los bares no llueve",
