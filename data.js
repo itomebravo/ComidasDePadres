@@ -1,32 +1,42 @@
 /* ============================================================
    NSN 24h · Noticias Sin Niños
    ------------------------------------------------------------
-   ESTE ES EL ÚNICO FICHERO QUE HAY QUE TOCAR PARA CADA QUEDADA.
+   ESTE ES EL FICHERO QUE HAY QUE TOCAR PARA CADA QUEDADA.
    Cambia fecha, sitios y titulares, haz push y Vercel lo publica.
    ============================================================ */
 
 window.QUEDADA = {
-  edicion: "Edición especial sábado",
+  edicion: "Edición especial Día de la Constitución",
 
-  // Hora de la reserva (formato ISO con zona horaria de España)
-  reserva: "2026-10-17T14:45:00+02:00",
+  // Hora de la reserva (formato ISO). En invierno España es +01:00, en verano +02:00.
+  // ⚠️ HORA PROVISIONAL: cámbiala aquí y en restaurante.hora cuando esté confirmada.
+  reserva: "2026-12-06T14:30:00+01:00",
 
   previo: {
-    hora: "13:45",          // hora aproximada
+    hora: "13:30",          // hora aproximada
     lugar: "Por confirmar", // p. ej. "Bar La Conveniente"
-    nota: "Se comunicará por el grupo. Fuentes no oficiales apuntan a una terraza cercana."
+    nota: "Se comunicará por el grupo. Según la AEMET, a esa hora ya habrá dejado de llover (casualidad, dicen)."
   },
 
   restaurante: {
-    nombre: "El Cadelo",
+    nombre: "La Voladora",
     ciudad: "Santander",
-    hora: "14:45",
-    mapa: "https://www.google.com/maps/search/?api=1&query=El+Cadelo+Santander"
+    hora: "14:30",
+    nota: "Hora pendiente de confirmar. Corresponsal desplazado al lugar.",
+    mapa: "https://www.google.com/maps/search/?api=1&query=La+Voladora+Santander"
   },
 
   despues: {
     lugar: "Por decidir sobre la marcha",
-    nota: "Hasta que el cuerpo aguante o suene el primer teléfono de los abuelos."
+    nota: "El lunes es festivo. No decimos nada más."
+  },
+
+  // La broma de la llamada (sale en la sección «Reconstrucción de los hechos» y en la llamada falsa)
+  llamada: {
+    quienLlama: "Naza ❤️",
+    autor: "Pitu",
+    complices: "Toda la mesa",
+    victima: "Nacho"
   },
 
   // Fichas de los protagonistas. La imagen es opcional: si no existe, sale el emoji.
@@ -36,9 +46,9 @@ window.QUEDADA = {
       alias: "Los Puntuales (según ellos)",
       imagen: "img/pitu-carli.png",
       emoji: "⏰",
-      especialidad: "Llegar «en cinco minutos» desde hace veinte. Pitu, además, sommelier oficial de agua con gas.",
+      especialidad: "Llegar «en cinco minutos» desde hace veinte. Pitu, además, sommelier oficial de agua con gas y autor intelectual de llamadas falsas.",
       frase: "«Para mí un agua con gas, con hielo y limón.»",
-      alerta: "Pitu pedirá agua con gas. No es que se encuentre mal: es que le apasiona.",
+      alerta: "Pitu tiene antecedentes en simulación de llamadas. Vigilad su móvil.",
       riesgoFuga: 35
     },
     {
@@ -46,8 +56,8 @@ window.QUEDADA = {
       alias: "La Sobremesa Infinita",
       imagen: "img/euge-fran.png",
       emoji: "🍷",
-      especialidad: "Pedir «la última» tres veces seguidas. Fran, abrazar columnas a partir de cierta hora.",
-      frase: "«Venga, una y nos vamos.»",
+      especialidad: "Pedir «la última» tres veces seguidas. Fran, abrazar columnas a partir de cierta hora. Euge, meteorología aplicada a la hostelería.",
+      frase: "«En los bares no llueve.»",
       alerta: "Tendencia documentada de Fran a abrazar columnas. Se ruega localizar las del local al llegar.",
       riesgoFuga: 10
     },
@@ -66,31 +76,37 @@ window.QUEDADA = {
       alias: "Los Organizadores",
       imagen: "img/naza-nacho.png",
       emoji: "📋",
-      especialidad: "Montar una web para una comida. Sí, en serio.",
-      frase: "«¿Habéis visto la web?»",
-      alerta: "Nacho tiene el tequila PROHIBIDO. Si alguien le ofrece uno, será considerado cómplice.",
+      especialidad: "Montar una web para una comida. Sí, en serio. Nacho, además, récord autonómico de salto desde silla de bar.",
+      frase: "«¿Diga? ¿Naza? ¿Ha pasado algo?»",
+      alerta: "Nacho tiene el tequila PROHIBIDO y el teléfono en cuarentena. Si alguien le ofrece cualquiera de los dos, será considerado cómplice.",
       riesgoFuga: 45
     }
   ],
 
   // Titulares del rótulo inferior (ticker)
   titulares: [
-    "Cuatro parejas de Santander logran coordinar sus agendas por primera vez sin necesidad de un mediador",
+    "Pitu niega cualquier relación con la llamada mientras el resto de la mesa silba mirando al techo",
+    "Nacho acudirá a la comida con el móvil en modo avión «por si acaso»",
+    "El Constitucional avala la doctrina Euge: en los bares no llueve",
+    "La lluvia cesará a mediodía por respeto institucional a la Comida de Padres",
+    "Podemos se refunda como «Podríamos» tras una caída estrepitosa a partir de las 20:00",
+    "PP y VOX firman un pacto de gobernabilidad de la sobremesa: «Todo va a cambiar, empezando por la ronda»",
+    "El lunes es festivo: los expertos no descartan una sobremesa histórica",
     "Los abuelos confirman que tienen «todo controlado» mientras buscan en Google cómo poner una película",
-    "Expertos advierten: hablar del colegio durante la comida reduce la diversión un 80%",
-    "Se espera una sobremesa de duración indeterminada en la zona del Cadelo",
     "Detectado un grupo de padres terminando un plato caliente sin interrupciones",
-    "La DGT recomienda no planificar la vuelta a casa antes de las 20:00",
     "Un padre consigue terminar una frase completa sin que nadie le llame «papá»",
-    "Las columnas de Santander, en alerta máxima ante la llegada de Fran",
-    "El Cadelo retira preventivamente el tequila del campo de visión de Nacho",
+    "Las columnas de La Voladora, en alerta máxima ante la llegada de Fran",
+    "La Voladora retira preventivamente el tequila del campo de visión de Nacho",
     "Pitu pide su tercera agua con gas y el camarero opta por dejarle la botella grande",
-    "Protección Civil recuerda que la anaconda de Anuar no sale antes de la tercera copa",
-    "AEMET confirma la teoría de Euge: en los bares no llueve",
-    "Previsión para el sábado: lluvia en la calle, sequía absoluta en la barra"
+    "Protección Civil recuerda que la anaconda de Anuar no sale antes de la tercera copa"
   ],
 
   // Hemeroteca: añade aquí las quedadas pasadas cuando termine cada una
-  // Ejemplo: { fecha: "2026-10-17", sitio: "El Cadelo", titular: "Sobremesa récord de 6 horas" }
-  hemeroteca: []
+  hemeroteca: [
+    {
+      fecha: "2026-10-17",
+      sitio: "El Cadelo",
+      titular: "Pitu, con la complicidad de toda la mesa, simula una llamada de Naza. Nacho salta de la silla. Los sismógrafos lo registran."
+    }
+  ]
 };

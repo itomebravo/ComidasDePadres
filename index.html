@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NSN 24h · Noticias Sin Niños</title>
-  <meta name="description" content="Última hora: ocho padres planean una comida sin niños en Santander.">
+  <meta name="description" content="Última hora: ocho padres planean una comida sin niños en Santander el Día de la Constitución.">
   <meta property="og:title" content="NSN 24h · Noticias Sin Niños">
   <meta property="og:description" content="ÚLTIMA HORA: ocho padres planean escapar de sus hijos durante una tarde entera.">
   <meta property="og:image" content="img/presentadora.png">
@@ -43,7 +43,7 @@
       <div class="hero-copy">
         <p class="kicker">Exclusiva NSN</p>
         <h1>Cuatro parejas de Santander confirman una comida <em>sin hijos</em> el <span id="fechaLarga">sábado 17</span></h1>
-        <p class="lead">Fuentes cercanas a los abuelos aseguran que los menores quedarán «bajo custodia y bien merendados». Las autoridades no descartan una sobremesa de duración indeterminada.</p>
+        <p class="lead">Coincidiendo con el Día de la Constitución, el grupo aprobará su propia Carta Magna. Fuentes cercanas a los abuelos aseguran que los menores quedarán «bajo custodia y bien merendados». Con el lunes festivo, las autoridades no descartan una sobremesa histórica.</p>
 
         <div class="countdown" id="countdown" aria-live="polite">
           <div class="cd-label" id="cdLabel">Tiempo restante para la reserva</div>
@@ -76,8 +76,8 @@
           <div class="fase-hora" id="restHora">14:45</div>
           <div class="fase-body">
             <span class="fase-tag">Bloque 2 · Plato fuerte</span>
-            <h3>Comida en <span id="restNombre">El Cadelo</span></h3>
-            <p>Reserva confirmada. Corresponsal desplazado al lugar.</p>
+            <h3>Comida en <span id="restNombre">La Voladora</span></h3>
+            <p id="restNota">Corresponsal desplazado al lugar.</p>
             <a class="btn btn-yellow" id="restMapa" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
           </div>
           <span class="ahora">● AHORA</span>
@@ -95,53 +95,105 @@
       </div>
     </section>
 
+    <!-- LA LLAMADA -->
+    <section class="block llamada" id="llamada">
+      <h2 class="section-title"><span>Reconstrucción de los hechos</span></h2>
+      <p class="section-sub">El caso de la llamada. NSN reconstruye, con la ayuda de expertos forenses, lo ocurrido en la última quedada.</p>
+
+      <div class="caso-grid">
+        <div class="expediente">
+          <div class="exp-sello">CASO ABIERTO</div>
+          <dl>
+            <dt>Víctima</dt><dd id="llVictima">Nacho</dd>
+            <dt>Presunto autor intelectual</dt><dd id="llAutor">Pitu</dd>
+            <dt>Cómplices</dt><dd id="llComplices">Toda la mesa</dd>
+            <dt>Identidad suplantada</dt><dd id="llQuien">Naza ❤️</dd>
+            <dt>Agravante</dt><dd>Naza ya se había ido a casa. La coartada era perfecta.</dd>
+            <dt>Estado de la víctima</dt><dd>Recuperado. Sigue sin fiarse de ningún teléfono.</dd>
+          </dl>
+        </div>
+
+        <ol class="cronologia">
+          <li><b>Minuto 0</b> Naza se retira a casa. La mesa intercambia miradas.</li>
+          <li><b>Minuto 1</b> Pitu urde el plan. Nadie se opone. Nadie avisa a Nacho.</li>
+          <li><b>Minuto 2</b> Suena el teléfono: es «Naza». O eso parece.</li>
+          <li><b>Minuto 2 y 1 segundo</b> Nacho se levanta de un salto. La silla sale despedida.</li>
+          <li><b>Minuto 2 y 5 segundos</b> Carcajada general. Las columnas tiemblan. Fran abraza una por si acaso.</li>
+        </ol>
+      </div>
+
+      <div class="sismo">
+        <div class="sismo-head">
+          <span>📈 Sismógrafo del Instituto Geográfico de la Sobremesa</span>
+          <strong>Magnitud 6,2 en la escala Richter de Nacho</strong>
+        </div>
+        <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-label="Gráfico sísmico con un pico enorme en el momento de la llamada">
+          <polyline class="sismo-line" fill="none" points="0,60 30,58 60,62 90,59 120,61 150,57 180,63 210,60 240,58 262,64 270,30 276,104 282,8 288,114 294,20 300,98 306,40 312,80 320,52 330,66 345,57 360,62 390,59 420,61 450,58 480,62 510,60 540,59 570,61 600,60"/>
+          <line x1="282" y1="0" x2="282" y2="120" class="sismo-mark"/>
+        </svg>
+        <div class="sismo-foot"><span>Naza se va</span><span>📞 LA LLAMADA</span><span>Risas que aún duran</span></div>
+      </div>
+
+      <div class="protocolo">
+        <h3>🛡️ Protocolo anti-broma (obligatorio a partir de ahora)</h3>
+        <ol>
+          <li>Antes de levantarte, comprueba si tu pareja está sentada a tu lado.</li>
+          <li>Si te llaman «de parte de tu pareja», pregunta algo que solo ella sepa. Por ejemplo, dónde están las llaves del coche.</li>
+          <li>Si Pitu sonríe mirando el móvil, activa el modo avión.</li>
+          <li>Si toda la mesa se calla de golpe, no contestes. Es una trampa.</li>
+        </ol>
+        <button class="btn btn-yellow" id="replayCall" type="button">📞 Revivir la llamada</button>
+      </div>
+    </section>
+
     <!-- EL TIEMPO -->
     <section class="block tiempo" id="tiempo">
-      <h2 class="section-title"><span>El tiempo en la quedada</span></h2>
+      <h2 class="section-title"><span>El tiempo del domingo 6</span></h2>
+      <p class="section-sub">Previsión real para Santander: lluvia por la mañana que se retira a mediodía, justo cuando empieza la caña. Coincidencia, dicen.</p>
       <div class="lluvia">
         <div class="ll-col ll-fuera">
           <div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ll-icon">🌧️</div>
           <div class="ll-label">En la calle</div>
-          <div class="ll-desc">Lluvia en Santander</div>
-          <div class="ll-dato">Paraguas: obligatorio</div>
+          <div class="ll-desc">Lluvia hasta mediodía</div>
+          <div class="ll-dato">Probabilidad: 85% por la mañana</div>
         </div>
         <div class="ll-vs">VS</div>
         <div class="ll-col ll-dentro">
           <div class="ll-icon">🍻</div>
           <div class="ll-label">En los bares</div>
           <div class="ll-desc">Despejado</div>
-          <div class="ll-dato">Precipitación: 0 l/m²</div>
+          <div class="ll-dato">Precipitación: 0 l/m² (como siempre)</div>
         </div>
       </div>
       <blockquote class="euge-quote">
         «En los bares no llueve.»
-        <cite>— Euge, jefa del servicio de meteorología de NSN</cite>
+        <cite>— Euge, jefa del servicio de meteorología de NSN. Doctrina avalada por el Constitucional.</cite>
       </blockquote>
 
       <div class="tiempo-grid">
         <div class="weather">
-          <div class="w-icon">☔</div>
-          <div class="w-when">Previo</div>
-          <div class="w-desc">Lluvia en la calle, cañas dispersas a cubierto</div>
-          <div class="w-temp">22º</div>
+          <div class="w-icon">🌧️</div>
+          <div class="w-when">Mañana</div>
+          <div class="w-desc">Lluvia (85%). Los padres, aún en casa, preparan mochilas para los abuelos</div>
+          <div class="w-temp">9º</div>
         </div>
         <div class="weather">
-          <div class="w-icon">🍷</div>
-          <div class="w-when">Comida</div>
-          <div class="w-desc">Chubascos de vino, localmente fuertes</div>
-          <div class="w-temp">26º</div>
+          <div class="w-icon">🌤️</div>
+          <div class="w-when">Caña y comida</div>
+          <div class="w-desc">Escampa (15%) justo a tiempo. El cielo respeta la Comida de Padres</div>
+          <div class="w-temp">14º</div>
         </div>
         <div class="weather">
           <div class="w-icon">🌪️</div>
           <div class="w-when">Sobremesa</div>
-          <div class="w-desc">Alerta roja por copas y anécdotas repetidas</div>
+          <div class="w-desc">Alerta roja por copas y por la reconstrucción de la llamada, contada por quinta vez</div>
           <div class="w-temp">31º</div>
         </div>
         <div class="weather">
-          <div class="w-icon">🌫️</div>
-          <div class="w-when">Domingo</div>
-          <div class="w-desc">Niebla mental densa. Niños a las 7:00</div>
+          <div class="w-icon">🛋️</div>
+          <div class="w-when">Lunes festivo</div>
+          <div class="w-desc">Resaca sin consecuencias laborales. Niños a las 7:00 igualmente</div>
           <div class="w-temp">-4º</div>
         </div>
       </div>
@@ -151,7 +203,8 @@
         <li><span>Sobremesa de más de 3 horas</span><b style="--p:100%">100%</b></li>
         <li><span>Alguien dice «una y nos vamos»</span><b style="--p:97%">97%</b></li>
         <li><span>Se habla del colegio antes del segundo plato</span><b style="--p:88%">88%</b></li>
-        <li><span>Alguien enseña fotos de sus hijos (que acaba de dejar)</span><b style="--p:74%">74%</b></li>
+        <li><span>Alguien saca el tema de la llamada</span><b style="--p:100%">100%</b></li>
+        <li><span>Nacho se fía de una llamada entrante</span><b style="--p:2%">2%</b></li>
         <li><span>Pitu pide agua con gas</span><b style="--p:100%">100%</b></li>
         <li><span>Fran abraza al menos una columna</span><b style="--p:92%">92%</b></li>
         <li><span>Aparece la anaconda de Anuar (tras la 3ª copa)</span><b style="--p:99%">99%</b></li>
@@ -159,6 +212,57 @@
         <li><span>Lluvia dentro de los bares (teoría Euge)</span><b style="--p:0%">0%</b></li>
         <li><span>Vuelta a casa antes de lo previsto</span><b style="--p:3%">3%</b></li>
       </ul>
+    </section>
+
+    <!-- CONSTITUCIÓN -->
+    <section class="block" id="constitucion">
+      <h2 class="section-title"><span>Día de la Constitución</span></h2>
+      <p class="section-sub">Aprovechando la fecha, NSN publica en exclusiva el texto que se someterá a votación entre el primer y el segundo plato.</p>
+      <article class="carta">
+        <header>
+          <p class="carta-pre">Texto íntegro</p>
+          <h3>Constitución de la Comida de Padres</h3>
+          <p class="carta-sub">Aprobada por aclamación (y por la tercera ronda) · Santander, 6 de diciembre</p>
+        </header>
+        <ol class="articulos">
+          <li><b>Artículo 1.</b> La Comida de Padres se constituye en un Estado social y democrático de Sobremesa.</li>
+          <li><b>Artículo 2.</b> Todos los padres son iguales ante la barra, sin que pueda prevalecer discriminación alguna por la hora de recogida de los niños.</li>
+          <li><b>Artículo 3.</b> Ningún miembro podrá ser llamado por su pareja durante la sobremesa. Las llamadas simuladas quedan prohibidas (enmienda de Nacho, rechazada por 7 votos a 1).</li>
+          <li><b>Artículo 4.</b> El tequila queda prohibido para Nacho. Este artículo no admite reforma.</li>
+          <li><b>Artículo 5.</b> Doctrina Euge: en los bares no llueve.</li>
+          <li><b>Artículo 6.</b> Se reconoce el derecho de Pitu al agua con gas y el de Fran a abrazar columnas, en el ejercicio de su libertad de expresión.</li>
+          <li><b>Artículo 7.</b> La anaconda de Anuar no podrá salir antes de la tercera copa.</li>
+          <li><b>Artículo 8.</b> La expresión «una y nos vamos» carece de validez jurídica.</li>
+        </ol>
+        <p class="disposicion"><b>Disposición adicional.</b> Siendo el lunes 8 festivo, la sobremesa podrá prorrogarse sin necesidad de justificación ante los abuelos.</p>
+        <p class="disposicion"><b>Disposición final.</b> Esta Constitución entra en vigor en el momento en que el último niño cruce la puerta de casa de los abuelos.</p>
+      </article>
+    </section>
+
+    <!-- SONDEO -->
+    <section class="block" id="sondeo">
+      <h2 class="section-title"><span>Elecciones a la mesa</span></h2>
+      <p class="section-sub">Sondeo NSN-CIS (Centro de Investigaciones Sobremesísticas). Muestra: 8 padres. Margen de error: el de la segunda copa en adelante.</p>
+      <div class="sondeo-grid">
+        <ul class="partidos">
+          <li class="p-vox"><span class="p-sigla">VOX</span><span class="p-nombre">Voy a por Otra Ya</span><b style="--p:41%">41%</b></li>
+          <li class="p-pp"><span class="p-sigla">PP</span><span class="p-nombre">Pitu Pide (agua con gas)</span><b style="--p:33%">33%</b></li>
+          <li class="p-sumar"><span class="p-sigla">SUMAR</span><span class="p-nombre">Sumamos otra ronda</span><b style="--p:15%">15%</b></li>
+          <li class="p-podemos"><span class="p-sigla">PODEMOS</span><span class="p-nombre">Podemos quedarnos una más</span><b style="--p:4%">4% <em>▼ −25</em></b></li>
+          <li class="p-abs"><span class="p-sigla">ABST.</span><span class="p-nombre">Los que quieren irse a dormir</span><b style="--p:3%">3%</b></li>
+        </ul>
+        <div class="sondeo-notas">
+          <div class="nota-roja">
+            <p class="kicker">Pacto de gobierno</p>
+            <p>PP y VOX alcanzan un acuerdo de gobernabilidad de la sobremesa: Pitu se queda con el agua con gas y VOX con la última ronda. «Todo va a cambiar», anuncian. Primera medida: la cuenta se paga a escote.</p>
+          </div>
+          <div class="nota-roja">
+            <p class="kicker">Caída estrepitosa</p>
+            <p>Podemos (quedarnos una más) se desploma a partir de las 20:00, cuando los abuelos empiezan a escribir. Sus dirigentes anuncian una refundación: el partido pasará a llamarse «Podríamos».</p>
+          </div>
+          <p class="tiny muted">La suma no da exactamente 100% porque a estas horas nadie en la mesa sabe sumar.</p>
+        </div>
+      </div>
     </section>
 
     <!-- PROTAGONISTAS -->
@@ -197,11 +301,11 @@
         <img src="img/corresponsal.png" alt="Corresponsal de NSN en la puerta del restaurante" data-fallback="🎤">
         <div class="lower-third small">
           <div class="lt-name">Conexión en directo</div>
-          <div class="lt-role">Puerta de El Cadelo · Santander</div>
+          <div class="lt-role" id="corrLugar">Puerta de La Voladora · Santander</div>
         </div>
       </div>
       <blockquote>
-        «Buenas tardes. Desde aquí podemos confirmar que el ambiente es de máxima expectación. Los camareros ya han sido informados de que esta mesa <strong>no tiene prisa</strong>. Devolvemos la conexión al plató.»
+        «Buenas tardes. Ha dejado de llover, tal y como predijo Euge. Desde aquí podemos confirmar que los camareros ya han sido informados de que esta mesa <strong>no tiene prisa</strong> y de que, si alguien llama preguntando por Nacho, <strong>no está</strong>. Devolvemos la conexión al plató.»
       </blockquote>
     </section>
 
@@ -231,6 +335,28 @@
       <p class="modal-title" id="modalTitle"></p>
       <p class="modal-text" id="modalText"></p>
       <button class="btn btn-yellow" id="modalClose" type="button">Vale, sigo comiendo</button>
+    </div>
+  </div>
+
+  <!-- Llamada falsa -->
+  <div class="call" id="call" hidden>
+    <div class="call-screen" role="dialog" aria-modal="true" aria-labelledby="callName">
+      <div id="callRing">
+        <p class="call-top">Llamada entrante…</p>
+        <div class="call-avatar"><span>❤️</span></div>
+        <p class="call-name" id="callName">Naza ❤️</p>
+        <p class="call-sub">móvil · Santander</p>
+        <div class="call-actions">
+          <button class="call-btn rechazar" type="button" data-accion="rechazar"><span>📵</span>Rechazar</button>
+          <button class="call-btn contestar" type="button" data-accion="contestar"><span>📞</span>Contestar</button>
+        </div>
+      </div>
+      <div class="call-result" id="callResult" hidden>
+        <p class="call-big">¡PILLADO!</p>
+        <p id="callText"></p>
+        <p class="call-firma" id="callFirma"></p>
+        <button class="btn btn-yellow" id="callClose" type="button">Volver a la sobremesa</button>
+      </div>
     </div>
   </div>
 

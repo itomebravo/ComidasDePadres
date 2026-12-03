@@ -34,6 +34,8 @@
   $("restHora").textContent = Q.restaurante.hora;
   $("restNombre").textContent = Q.restaurante.nombre;
   $("restMapa").href = Q.restaurante.mapa;
+  if (Q.restaurante.nota) $("restNota").textContent = Q.restaurante.nota;
+  $("corrLugar").textContent = "Puerta de " + Q.restaurante.nombre + " · " + (Q.restaurante.ciudad || "Santander");
   $("despuesLugar").textContent = Q.despues.lugar;
   $("despuesNota").textContent = Q.despues.nota;
 
@@ -88,7 +90,7 @@
   /* ---------- Hemeroteca ---------- */
   var hem = $("hemerotecaList");
   if (!Q.hemeroteca || !Q.hemeroteca.length) {
-    hem.innerHTML = '<div class="hem-vacia">📼 Archivo en proceso de digitalización. Las crónicas de esta edición se publicarán cuando los protagonistas recuperen la memoria (previsiblemente el lunes).</div>';
+    hem.innerHTML = '<div class="hem-vacia">📼 Archivo en proceso de digitalización. Las crónicas se publicarán cuando los protagonistas recuperen la memoria.</div>';
   } else {
     Q.hemeroteca.slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; }).forEach(function (h) {
       var d = document.createElement("div");
@@ -180,13 +182,57 @@
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- Barras de probabilidad animadas ---------- */
-  var probs = document.querySelector(".probs");
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) { if (e.isIntersecting) { probs.classList.add("visible"); obs.disconnect(); } });
-    }, { threshold: 0.3 }).observe(probs);
-  } else { probs.classList.add("visible"); }
+  /* ---------- Barras animadas (probabilidades y sondeo) ---------- */
+  document.querySelectorAll(".probs, .partidos").forEach(function (el) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (e) { if (e.isIntersecting) { el.classList.add("visible"); obs.disconnect(); } });
+      }, { threshold: 0.3 }).observe(el);
+    } else { el.classList.add("visible"); }
+  });
+
+  /* ---------- La llamada ---------- */
+  var L = Q.llamada || {};
+  if (L.victima) $("llVictima").textContent = L.victima;
+  if (L.autor) $("llAutor").textContent = L.autor;
+  if (L.complices) $("llComplices").textContent = L.complices;
+  if (L.quienLlama) { $("llQuien").textContent = L.quienLlama; $("callName").textContent = L.quienLlama; }
+
+  var call = $("call");
+  var respuestas = {
+    contestar: "Has contestado. Al otro lado solo se oyen risas y a alguien diciendo «¡que se lo ha creído otra vez!».",
+    rechazar: "Has colgado a tu pareja. Error estratégico: ahora sí que tienes un problema. (Tranquilo, tampoco era ella.)"
+  };
+  function abrirLlamada() {
+    $("callRing").hidden = false;
+    $("callResult").hidden = true;
+    call.hidden = false;
+    try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {}
+    var b = call.querySelector(".contestar"); if (b) b.focus();
+  }
+  function cerrarLlamada() { call.hidden = true; }
+  call.querySelectorAll(".call-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $("callText").textContent = respuestas[btn.getAttribute("data-accion")];
+      $("callFirma").textContent = "Esta llamada es cortesía de " + (L.autor || "Pitu") + " y sus cómplices (" + (L.complices || "toda la mesa").toLowerCase() + ").";
+      $("callRing").hidden = true;
+      $("callResult").hidden = false;
+      $("callClose").focus();
+    });
+  });
+  $("callClose").addEventListener("click", cerrarLlamada);
+  $("replayCall").addEventListener("click", abrirLlamada);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !call.hidden) cerrarLlamada(); });
+
+  // Salta sola a los pocos segundos, una vez por visita
+  var yaLlamo = false;
+  try { yaLlamo = sessionStorage.getItem("nsn-llamada") === "1"; } catch (e) {}
+  if (!yaLlamo) {
+    setTimeout(function () {
+      if ($("modal").hidden) abrirLlamada();
+      try { sessionStorage.setItem("nsn-llamada", "1"); } catch (e) {}
+    }, 6000);
+  }
 
   /* ---------- Botón de pánico ---------- */
   var mensajes = [
