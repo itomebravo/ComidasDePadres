@@ -72,8 +72,13 @@
     art.querySelector(".fra").textContent = p.frase;
     if (p.alerta) {
       var al = art.querySelector(".alerta");
-      al.textContent = "⚠️ " + p.alerta;
-      al.hidden = false;
+      var lista = Array.isArray(p.alerta) ? p.alerta : [p.alerta];
+      lista.forEach(function (txt, i) {
+        var nodo = i === 0 ? al : al.parentNode.appendChild(document.createElement("p"));
+        nodo.className = "alerta";
+        nodo.textContent = "⚠️ " + txt;
+        nodo.hidden = false;
+      });
     }
     var bar = art.querySelector(".riesgo i");
     bar.style.width = (p.riesgoFuga || 0) + "%";
@@ -271,4 +276,111 @@
   $("modalClose").addEventListener("click", cerrar);
   modal.addEventListener("click", function (e) { if (e.target === modal) cerrar(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) cerrar(); });
+
+  /* ---------- Mercados ---------- */
+  var fmt2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var fmt0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
+  function moverMercado() {
+    document.querySelectorAll(".bolsa-row[data-base]").forEach(function (row) {
+      var base = parseFloat(row.getAttribute("data-base"));
+      var trend = parseInt(row.getAttribute("data-trend"), 10);
+      var pct = trend === 0 ? 0 : trend * (2 + Math.random() * 12);
+      if (trend < 0) pct = -(95 + Math.random() * 4.9);
+      var precio = base * (1 + pct / 100);
+      row.querySelector(".precio").textContent = (precio >= 100 ? String(Math.round(precio)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") : fmt2.format(precio)) + " €";
+      var v = row.querySelector(".var");
+      v.textContent = (pct > 0 ? "+" : pct < 0 ? "−" : "") + fmt2.format(Math.abs(pct)).replace(/,(\d)\d$/, ",$1") + "%";
+      v.className = "var " + (pct > 0 ? "up" : pct < 0 ? "down" : "");
+    });
+  }
+  setInterval(moverMercado, 2500);
+
+  var ac = 1;
+  setInterval(function () { ac++; $("acCount").textContent = ac; }, 40000);
+
+  /* ---------- El Bingo de Anuar ---------- */
+  var FRASES = [
+    "Pitu recuerda que tiene altas capacidades",
+    "Pitu dice que hay que invertir",
+    "Pitu pide agua con gas",
+    "Carlota dice «Oye nena» u «Oye nene»",
+    "Carlota busca un síntoma en Google",
+    "Carlota comenta el precio de un bolso",
+    "Pau promete (otra vez) las arepas",
+    "Alguien recuerda el mate de Las Landas",
+    "Anuar propone un juego de mesa",
+    "Anuar negocia más tiempo con los abuelos",
+    "Fran enseña una foto de su hijo",
+    "Fran defiende una planta",
+    "Fran abraza una columna",
+    "Santi pide un Jägermeister",
+    "Santi saca el móvil para farmear",
+    "Naza mira el reloj",
+    "Naza deja comida en el plato",
+    "Nacho se sobresalta con un teléfono",
+    "Alguien saca el tema de la llamada",
+    "Euge dice que en los bares no llueve",
+    "Alguien dice «una y nos vamos»",
+    "Se habla del colegio",
+    "Alguien dice «esto hay que repetirlo»",
+    "Nadie sabe dividir la cuenta"
+  ];
+  var KEY = "nsn-bingo-v1";
+  var carton, marcadas, cantado;
+  function nuevoCarton() {
+    var idx = FRASES.map(function (_, i) { return i; });
+    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    carton = idx.slice(0, 16);
+    marcadas = new Array(16).fill(false);
+    cantado = { lineas: 0, bingo: false };
+  }
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify({ c: carton, m: marcadas, k: cantado })); } catch (e) {} }
+  try {
+    var g = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (g && g.c && g.c.length === 16 && g.c.every(function (n) { return n < FRASES.length; })) { carton = g.c; marcadas = g.m; cantado = g.k || { lineas: 0, bingo: false }; }
+  } catch (e) {}
+  if (!carton) nuevoCarton();
+
+  var LINEAS = [];
+  for (var r = 0; r < 4; r++) { LINEAS.push([r*4, r*4+1, r*4+2, r*4+3]); LINEAS.push([r, r+4, r+8, r+12]); }
+  LINEAS.push([0, 5, 10, 15]); LINEAS.push([3, 6, 9, 12]);
+
+  var toastT;
+  function toast(txt) {
+    var t = $("bingoToast");
+    t.textContent = txt; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3500);
+  }
+
+  function pintar() {
+    var card = $("bingoCard");
+    card.innerHTML = "";
+    carton.forEach(function (n, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bingo-cell" + (marcadas[i] ? " on" : "");
+      b.setAttribute("aria-pressed", marcadas[i] ? "true" : "false");
+      b.textContent = FRASES[n];
+      b.addEventListener("click", function () {
+        marcadas[i] = !marcadas[i];
+        b.classList.toggle("on", marcadas[i]);
+        b.setAttribute("aria-pressed", marcadas[i] ? "true" : "false");
+        comprobar();
+        guardar();
+      });
+      card.appendChild(b);
+    });
+    comprobar(true);
+  }
+  function comprobar(silencio) {
+    var total = marcadas.filter(Boolean).length;
+    var lineas = LINEAS.filter(function (l) { return l.every(function (i) { return marcadas[i]; }); }).length;
+    $("bingoStatus").textContent = "Casillas marcadas: " + total + " de 16" + (lineas ? " · Líneas: " + lineas : "");
+    if (silencio) { cantado.lineas = lineas; cantado.bingo = total === 16; return; }
+    if (total === 16 && !cantado.bingo) toast("🎉 ¡¡BINGO!! Levántate y cántalo en voz alta. Premio: eliges el próximo juego de Anuar.");
+    else if (lineas > cantado.lineas) toast("📣 ¡LÍNEA! Grítalo. Que se entere La Voladora entera.");
+    cantado.lineas = lineas; cantado.bingo = total === 16;
+  }
+  $("bingoNew").addEventListener("click", function () { nuevoCarton(); guardar(); pintar(); });
+  pintar();
 })();

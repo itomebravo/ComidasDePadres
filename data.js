@@ -46,9 +46,12 @@ window.QUEDADA = {
       alias: "Los Puntuales (según ellos)",
       imagen: "img/pitu-carli.png",
       emoji: "⏰",
-      especialidad: "Llegar «en cinco minutos» desde hace veinte. Pitu, además, sommelier oficial de agua con gas y autor intelectual de llamadas falsas.",
-      frase: "«Para mí un agua con gas, con hielo y limón.»",
-      alerta: "Pitu tiene antecedentes en simulación de llamadas. Vigilad su móvil.",
+      especialidad: "Llegar «en cinco minutos» desde hace veinte. Pitu: altas capacidades (os lo recordará), broker de bolsa a jornada completa durante la sobremesa, sommelier de agua con gas y autor intelectual de llamadas falsas.",
+      frase: "«Es que yo tengo altas capacidades. ¿Os lo había dicho?»",
+      alerta: [
+        "Pitu tiene antecedentes en simulación de llamadas. Vigilad su móvil.",
+        "Si Pitu empieza con «hay que invertir», tenéis 3 segundos para cambiar de tema."
+      ],
       riesgoFuga: 35
     },
     {
@@ -56,19 +59,25 @@ window.QUEDADA = {
       alias: "La Sobremesa Infinita",
       imagen: "img/euge-fran.png",
       emoji: "🍷",
-      especialidad: "Pedir «la última» tres veces seguidas. Fran, abrazar columnas a partir de cierta hora. Euge, meteorología aplicada a la hostelería.",
+      especialidad: "Pedir «la última» tres veces seguidas. Euge: meteorología aplicada a la hostelería. Fran: abrazar columnas, defender el reino vegetal y echar de menos a su hijo desde el minuto uno (incluido hoy).",
       frase: "«En los bares no llueve.»",
-      alerta: "Tendencia documentada de Fran a abrazar columnas. Se ruega localizar las del local al llegar.",
+      alerta: [
+        "Tendencia documentada de Fran a abrazar columnas. Se ruega localizar las del local al llegar.",
+        "No pinchéis aceitunas con palillo delante de Fran: es madera. Y no toquéis las plantas del local."
+      ],
       riesgoFuga: 10
     },
     {
       nombres: "Anuar & Pau",
-      alias: "Los Negociadores",
+      alias: "Los Negociadores (de juegos y de arepas)",
       imagen: "img/anuar-pau.png",
       emoji: "📱",
-      especialidad: "Ampliar el horario de recogida con los abuelos por WhatsApp sin que nadie se entere.",
-      frase: "«Tranquilos, que me dan hasta las nueve.»",
-      alerta: "A partir de la tercera copa, Anuar saca la anaconda. Quedan avisados.",
+      especialidad: "Anuar: sacar un juego de mesa en cualquier situación, incluido un funeral. Pau: prometer arepas (seguimos esperando) y servir el mate más infame de Las Landas.",
+      frase: "«¿Echamos una partida?» / «La próxima vez traigo arepas, de verdad.»",
+      alerta: [
+        "A partir de la tercera copa, Anuar saca la anaconda. Quedan avisados.",
+        "Si Pau ofrece mate, sonreíd y decid que ya habéis tomado."
+      ],
       riesgoFuga: 25
     },
     {
@@ -76,10 +85,13 @@ window.QUEDADA = {
       alias: "Los Organizadores",
       imagen: "img/naza-nacho.png",
       emoji: "📋",
-      especialidad: "Montar una web para una comida. Sí, en serio. Nacho, además, récord autonómico de salto desde silla de bar.",
+      especialidad: "Montar una web para una comida. Sí, en serio. Nacho: récord autonómico de salto desde silla de bar. Naza: a dieta y campeona vigente de retirada temprana (la última vez, la primera en irse a por los niños).",
       frase: "«¿Diga? ¿Naza? ¿Ha pasado algo?»",
-      alerta: "Nacho tiene el tequila PROHIBIDO y el teléfono en cuarentena. Si alguien le ofrece cualquiera de los dos, será considerado cómplice.",
-      riesgoFuga: 45
+      alerta: [
+        "Nacho tiene el tequila PROHIBIDO y el teléfono en cuarentena. Si alguien le ofrece cualquiera de los dos, será considerado cómplice.",
+        "Naza está a dieta: su postre queda a disposición de la mesa. Se aceptan apuestas sobre su hora de salida."
+      ],
+      riesgoFuga: 85
     },
     {
       nombres: "Santi & Carlota",
@@ -87,7 +99,7 @@ window.QUEDADA = {
       nuevo: true,
       imagen: "img/santi-carlota.png",
       emoji: "🚒",
-      especialidad: "Santi: bombero, el único de la mesa capacitado para apagar la sobremesa (se niega en redondo). Entre plato y plato, farmea en su juego del móvil. Carlota: hablar. Mucho. Y saber el precio exacto de cualquier bolso a 20 metros.",
+      especialidad: "Santi: bombero, el único de la mesa capacitado para apagar la sobremesa (se niega en redondo). Entre plato y plato, farmea en su juego del móvil. Carlota: hablar. Mucho. Saber el precio exacto de cualquier bolso a 20 metros y consultar en Google si el postre tiene efectos secundarios.",
       frase: "«Oye nene…» / «Oye nena…»",
       alerta: "Santi entra en modo Jägermeister al salir. El bolso de Carlota vale más que la cuenta: no lo dejéis en el suelo.",
       riesgoFuga: 30
@@ -96,6 +108,15 @@ window.QUEDADA = {
 
   // Titulares del rótulo inferior (ticker)
   titulares: [
+    "Pitu recuerda por cuarta vez en la caña que tiene altas capacidades. El camarero ya lo sabía",
+    "Pitu recomienda invertir en agua con gas: «Es un valor refugio, hacedme caso»",
+    "Las arepas de Pau cumplen otro año sin llegar. Los expertos dudan de su existencia",
+    "El mate de Las Landas, declarado patrimonio de lo intomable",
+    "Fran detiene la comida para rescatar una planta del local: «Está pidiendo agua»",
+    "Fran mira la foto de su hijo por tercera vez antes del primer plato",
+    "Anuar saca un juego de mesa entre el primero y el segundo. Nadie sabe de dónde",
+    "Carlota consulta en Google si el Jägermeister de Santi es contagioso",
+    "Naza mira el reloj a las 16:00. La mesa entra en alerta naranja",
     "Última hora: Santi y Carlota se incorporan a la Comida de Padres. Periodo de prueba: una sobremesa completa",
     "Santi pide un Jägermeister antes de quitarse el abrigo. Los bomberos de guardia, en alerta",
     "Santi abandona brevemente la conversación para farmear: «Es que si no, me atacan»",
